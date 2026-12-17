@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.0 240.0" width="240" height="240">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern></defs>
+<rect width="240.0" height="240.0" rx="18" fill="url(#bg)"/><rect width="240.0" height="240.0" rx="18" fill="url(#gr)"/>
+<rect x="0" y="214.0" width="240.0" height="26.0" fill="#0b1226"/>
+<line x1="0" y1="214.0" x2="240.0" y2="214.0" stroke="#34d399" stroke-opacity=".55" stroke-width="2"/>
+<rect x="129.0" y="10" width="14" height="204.0" rx="4" fill="#334155"/><rect x="135.0" y="40" width="30" height="154.0" rx="3" fill="#1e293b" stroke="#475569"/><line x1="129.0" y1="24" x2="95.0" y2="24" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><circle cx="95.0" cy="24.0" r="6" fill="#94a3b8" stroke="none" stroke-width="0"/><line x1="95.0" y1="24" x2="89.0" y2="125.7" stroke="#e2e8f0" stroke-width="1.6"/><rect x="83.3" y="181.8" width="40" height="7" rx="3" fill="#475569"/><rect x="99.3" y="188.8" width="6" height="25.2" fill="#334155"/>
+<line x1="94.3" y1="124.6" x2="86.5" y2="153.6" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/><line x1="86.5" y1="153.6" x2="89.0" y2="125.7" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="103.3" y1="175.8" x2="145.1" y2="172.2" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="145.1" y1="172.2" x2="141.5" y2="214.0" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="141.5" y1="214.0" x2="153.5" y2="214.0" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="103.3" y1="175.8" x2="94.3" y2="124.6" stroke="#6366f1" stroke-width="12" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="103.3" y1="175.8" x2="145.1" y2="172.2" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="145.1" y1="172.2" x2="141.5" y2="214.0" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="141.5" y1="214.0" x2="153.5" y2="214.0" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="94.3" y1="124.6" x2="86.5" y2="153.6" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/><line x1="86.5" y1="153.6" x2="89.0" y2="125.7" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/>
+<circle cx="89.0" cy="125.7" r="4.5" fill="#fde68a" stroke="none" stroke-width="0"/>
+<rect x="76.9534044388306" y="123.1946839610167" width="24" height="5" rx="2.5" fill="#cbd5e1"/>
+<circle cx="91.7" cy="109.8" r="10.5" fill="#fde68a" stroke="#fbbf24" stroke-width="2"/>
+<circle cx="95.7" cy="108.8" r="1.5" fill="#1f2937" stroke="none" stroke-width="0"/>
+<text x="228.0" y="22" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">Pull</text>
+</svg>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Achievements{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🏆 Achievements</h1><p class="muted">{{ badges|selectattr('earned')|list|length }} of {{ badges|length }} unlocked</p></div></div>
+<div class="grid g4"><div class="card stat"><div class="label">Current streak</div><div class="value">🔥 {{ streak }}</div></div>
+ <div class="card stat"><div class="label">Best streak</div><div class="value">{{ best }}</div></div>
+ <div class="card stat"><div class="label">Active minutes</div><div class="value">{{ totals.minutes }}</div></div>
+ <div class="card stat"><div class="label">Workouts logged</div><div class="value">{{ totals.workouts }}</div></div></div><br>
+<div class="badges">{% for b in badges %}<div class="card medal {{ '' if b.earned else 'locked' }}"><div class="ico">{{ b.icon }}</div><h3>{{ b.name }}</h3><p class="muted">{{ b.desc }}</p></div>{% endfor %}</div>
+{% endblock %}

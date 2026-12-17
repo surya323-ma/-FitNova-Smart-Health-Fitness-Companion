@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Sign up{% endblock %}{% block bodycls %}authpage{% endblock %}{% block pubcls %}auth-wrap{% endblock %}
+{% block public %}
+<div class="auth-art"><div><h2>Build your best body 🚀</h2><p>Personal plans · animated exercise guide · equipment-based routines.</p></div></div>
+<div class="auth-form"><div class="card auth-card"><h2>Create your account</h2><p class="muted" style="margin-bottom:18px">Takes under a minute.</p>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<div class="field"><label>Username</label><input name="username" value="{{ username or '' }}" required></div>
+<div class="field"><label>Email</label><input type="email" name="email" value="{{ email or '' }}" required></div>
+<div class="field"><label>Password</label><input type="password" name="password" minlength="8" required><span class="muted">Min 8 chars, letters + numbers.</span></div>
+<div class="field"><label>Confirm password</label><input type="password" name="confirm" required></div>
+<button class="btn block">Sign up</button></form>
+<p class="muted" style="margin-top:14px;text-align:center">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p></div></div>
+{% endblock %}

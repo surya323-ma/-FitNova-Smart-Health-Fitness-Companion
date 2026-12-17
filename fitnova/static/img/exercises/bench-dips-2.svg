@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.0 240.0" width="240" height="240">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern></defs>
+<rect width="240.0" height="240.0" rx="18" fill="url(#bg)"/><rect width="240.0" height="240.0" rx="18" fill="url(#gr)"/>
+<rect x="0" y="214.0" width="240.0" height="26.0" fill="#0b1226"/>
+<line x1="0" y1="214.0" x2="240.0" y2="214.0" stroke="#34d399" stroke-opacity=".55" stroke-width="2"/>
+<rect x="32.4" y="164.7" width="60" height="9" rx="3" fill="#475569"/><rect x="38.4" y="173.7" width="5" height="40.3" fill="#334155"/><rect x="84.4" y="173.7" width="5" height="40.3" fill="#334155"/>
+<line x1="90.1" y1="111.4" x2="70.8" y2="134.4" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/><line x1="70.8" y1="134.4" x2="80.4" y2="160.7" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="90.1" y1="163.4" x2="123.6" y2="188.7" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="123.6" y1="188.7" x2="157.2" y2="214.0" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="157.2" y1="214.0" x2="169.2" y2="214.0" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="90.1" y1="163.4" x2="90.1" y2="111.4" stroke="#6366f1" stroke-width="12" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="90.1" y1="163.4" x2="123.6" y2="188.7" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="123.6" y1="188.7" x2="157.2" y2="214.0" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="157.2" y1="214.0" x2="169.2" y2="214.0" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="90.1" y1="111.4" x2="70.8" y2="134.4" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/><line x1="70.8" y1="134.4" x2="80.4" y2="160.7" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/>
+<circle cx="80.4" cy="160.7" r="4.5" fill="#fde68a" stroke="none" stroke-width="0"/>
+<circle cx="90.1" cy="96.4" r="10.5" fill="#fde68a" stroke="#fbbf24" stroke-width="2"/>
+<circle cx="94.1" cy="95.4" r="1.5" fill="#1f2937" stroke="none" stroke-width="0"/>
+<text x="228.0" y="22" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">Down</text>
+</svg>

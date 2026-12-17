@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Routine Builder{% endblock %}
+{% block content %}
+<div class="banner"><div><h1>🛠️ Routine Builder</h1><p>Generates a weekly split using only the equipment you selected ({{ mine|length }} tools + bodyweight).</p></div></div>
+<form method="post" class="card"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><div class="row">
+  <div class="field"><label>Days per week</label><select name="days">{% for d in [2,3,4,5,6] %}<option value="{{ d }}" {{ 'selected' if (routine.days if routine else 3)==d }}>{{ d }} days</option>{% endfor %}</select></div>
+  <div class="field"><label>Goal</label><select name="goal">{% for k,g_ in goals.items() %}<option value="{{ k }}" {{ 'selected' if (routine.goal if routine else profile.goal)==k }}>{{ g_.icon }} {{ g_.title }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Experience</label><select name="experience">{% for l in levels %}<option value="{{ l }}" {{ 'selected' if (routine.experience if routine else profile.experience)==l }}>{{ l|capitalize }}</option>{% endfor %}</select></div>
+</div><button class="btn">⚡ Generate routine</button> <a class="btn sec" href="{{ url_for('gym.hub') }}">Change equipment</a></form>
+
+{% if routine %}
+<p class="muted" style="margin:14px 0">Split: <b>{{ {'full':'Full body','upper_lower':'Upper / Lower','ppl':'Push / Pull / Legs'}[routine.split] }}</b> · {{ routine.unlocked }} exercises available
+{% if routine.skipped %}· <span class="badge warn">No equipment for: {{ routine.skipped|join(', ') }}</span>{% endif %}</p>
+<div class="grid g3">{% for d in routine.schedule %}
+ <div class="card day"><h3>{{ d.day }} <span class="badge">{{ d.focus }}</span></h3>
+  {% for e in d.exercises %}<a class="rx" href="{{ url_for('gym.exercise', eid=e.id) }}"><img src="{{ url_for('static', filename=e.image) }}" alt=""><div><b>{{ e.name }}</b><span class="muted">{{ e.muscle }} · {{ e.sets }} × {{ e.reps }} · rest {{ e.rest }}s</span></div></a>
+  {% else %}<p class="muted">No exercises available.</p>{% endfor %}</div>{% endfor %}</div>
+<div class="sw" style="margin-top:16px"><button class="btn sec" onclick="window.print()">🖨️ Print routine</button></div>
+{% endif %}
+{% endblock %}

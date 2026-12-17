@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf_token() }}">
+<meta name="theme-color" content="#10b981">
+<title>{% block title %}FitNova{% endblock %} · FitNova</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script>try{var t=localStorage.getItem('theme');if(t&&!{{ 'true' if g.user else 'false' }})document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="{% block bodycls %}{% endblock %}">
+{% if g.user %}
+<div class="topbar"><button class="btn sec sm" id="menuBtn">☰ Menu</button><strong class="grad">⚡ FitNova</strong><span></span></div>
+<div class="overlay"></div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span>⚡</span><span class="grad">FitNova</span></div>
+  {% set ep = request.endpoint or '' %}
+  <nav class="nav">
+    <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if ep=='main.dashboard' }}">🏠 Dashboard</a>
+    <a href="{{ url_for('main.plan') }}" class="{{ 'active' if ep=='main.plan' }}">📋 My Plan</a>
+    <a href="{{ url_for('gym.hub') }}" class="{{ 'active' if ep=='gym.hub' }}">🏋️ Gym Tools</a>
+    <a href="{{ url_for('gym.exercises') }}" class="{{ 'active' if ep in ('gym.exercises','gym.exercise') }}">📖 Exercise Guide</a>
+    <a href="{{ url_for('gym.builder') }}" class="{{ 'active' if ep=='gym.builder' }}">🛠️ Routine Builder</a>
+    <a href="{{ url_for('main.progress') }}" class="{{ 'active' if ep=='main.progress' }}">📈 Progress</a>
+    <a href="{{ url_for('main.nutrition') }}" class="{{ 'active' if ep=='main.nutrition' }}">🥗 Nutrition</a>
+    <a href="{{ url_for('main.goals') }}" class="{{ 'active' if ep=='main.goals' }}">🎯 Goals</a>
+    <a href="{{ url_for('main.tools') }}" class="{{ 'active' if ep=='main.tools' }}">🧮 Body Calculators</a>
+    <a href="{{ url_for('gym.calculators') }}" class="{{ 'active' if ep=='gym.calculators' }}">⚖️ 1RM &amp; Plates</a>
+    <a href="{{ url_for('main.achievements') }}" class="{{ 'active' if ep=='main.achievements' }}">🏆 Achievements</a>
+    <a href="{{ url_for('main.profile') }}" class="{{ 'active' if ep=='main.profile' }}">👤 Profile</a>
+  </nav>
+  <div class="bottom">
+    <button class="btn sec block" id="themeBtn" type="button">🌓 Toggle theme</button>
+    <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="btn sec block">🚪 Log out ({{ g.user.username }})</button></form>
+  </div>
+</aside>
+<main class="main app-bg">
+{% include 'partials/flash.html' %}
+{% block content %}{% endblock %}
+</main>
+</div>
+{% else %}
+<header class="pubbar">
+  <a href="{{ url_for('main.landing') }}" class="brand" style="padding:0"><span>⚡</span><span class="grad">FitNova</span></a>
+  <div class="inline" style="flex:none;gap:8px"><a class="btn sec sm" href="{{ url_for('auth.login') }}">Log in</a><a class="btn sm" href="{{ url_for('auth.register') }}">Get started</a></div>
+</header>
+<div class="{% block pubcls %}pub{% endblock %}">
+  {% include 'partials/flash.html' %}
+  {% block public %}{% endblock %}
+</div>
+{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

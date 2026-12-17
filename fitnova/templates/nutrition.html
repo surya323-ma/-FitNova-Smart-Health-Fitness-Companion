@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block title %}Nutrition{% endblock %}
+{% block content %}
+{% set tc = today.target_cal or 1 %}
+<div class="page-head"><div><h1>🥗 Nutrition &amp; Water</h1><p class="muted">Today's intake vs your targets.</p></div></div>
+<div class="grid g3">
+ <div class="card stat"><div class="label">Calories</div><div class="value">{{ today.eaten }} <small class="muted">/ {{ today.target_cal }}</small></div><div class="bar"><span style="width:{{ [today.eaten/tc*100,100]|min }}%"></span></div></div>
+ <div class="card stat"><div class="label">Protein</div><div class="value">{{ today.protein }}g <small class="muted">/ {{ stats.macros.protein }}g</small></div><div class="bar"><span style="width:{{ [today.protein/(stats.macros.protein or 1)*100,100]|min }}%"></span></div></div>
+ <div class="card stat"><div class="label">Water</div><div class="value">{{ today.water }} <small class="muted">/ {{ today.water_goal }} ml</small></div><div class="bar"><span style="width:{{ [today.water/(today.water_goal or 1)*100,100]|min }}%"></span></div></div>
+</div><br>
+<div class="grid g2">
+ <div class="card"><h3>Log a meal</h3><form method="post" action="{{ url_for('main.add_meal') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="row"><div class="field"><label>Meal</label><select name="meal_type">{% for m in meal_types %}<option>{{ m }}</option>{% endfor %}</select></div>
+   <div class="field"><label>Name</label><input name="name" required maxlength="80" placeholder="e.g. Dal rice"></div></div>
+  <div class="row"><div class="field"><label>Calories</label><input type="number" name="calories" min="0" max="5000" required></div>
+   <div class="field"><label>Protein g</label><input type="number" step="0.1" name="protein"></div>
+   <div class="field"><label>Carbs g</label><input type="number" step="0.1" name="carbs"></div>
+   <div class="field"><label>Fats g</label><input type="number" step="0.1" name="fats"></div></div>
+  <button class="btn">Add meal</button></form></div>
+ <div class="card"><h3>Add water 💧</h3><form method="post" action="{{ url_for('main.add_water') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="sw" style="margin-bottom:12px">{% for ml in [150,250,500,750] %}<button class="btn sec" name="ml" value="{{ ml }}">+{{ ml }} ml</button>{% endfor %}</div></form>
+  <form method="post" action="{{ url_for('main.add_water') }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><div><label>Custom (ml)</label><input type="number" name="ml" min="50" max="2000"></div><button class="btn" style="flex:none">Add</button></form>
+  <table style="margin-top:12px">{% for w in waters[:6] %}<tr><td>{{ w.ml }} ml</td><td style="text-align:right">{% with kind='water', rid=w.id %}{% include 'partials/delete.html' %}{% endwith %}</td></tr>{% endfor %}</table></div>
+</div><br>
+<div class="card"><h3>Today's meals</h3><table><tr><th>Type</th><th>Food</th><th>kcal</th><th>P/C/F</th><th></th></tr>
+{% for m in meals %}<tr><td>{{ m.meal_type }}</td><td>{{ m.name }}</td><td>{{ m.calories }}</td><td>{{ m.protein|round|int }}/{{ m.carbs|round|int }}/{{ m.fats|round|int }}</td><td>{% with kind='meal', rid=m.id %}{% include 'partials/delete.html' %}{% endwith %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nothing logged yet today.</td></tr>{% endfor %}</table></div>
+{% endblock %}

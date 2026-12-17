@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Goals{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🎯 Your Goal</h1><p class="muted">Changing your goal regenerates your workout and diet plan.</p></div></div>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<div class="grid g3">{% for k,g_ in goals.items() %}<label class="card goal"><input type="radio" name="goal" value="{{ k }}" {{ 'checked' if current==k }}><div class="ico">{{ g_.icon }}</div><h3>{{ g_.title }}</h3><p class="muted">{{ g_.desc }}</p></label>{% endfor %}</div>
+<br><button class="btn">Save goal &amp; regenerate plan</button></form>
+{% endblock %}

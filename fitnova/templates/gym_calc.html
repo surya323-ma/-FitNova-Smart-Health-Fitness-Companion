@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}1RM & Plates{% endblock %}
+{% block content %}
+<div class="banner"><div><h1>⚖️ 1RM &amp; Plate Calculator</h1><p>Estimate your one-rep max and see exactly which plates to load.</p></div></div>
+<div class="grid g2">
+ <div class="card"><h3>🏆 One-Rep Max</h3><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="tool" value="orm">
+  <div class="row"><div class="field"><label>Weight lifted (kg)</label><input type="number" step="0.5" name="weight" value="{{ form.get('weight','') if form.get('tool')=='orm' }}" required></div>
+  <div class="field"><label>Reps done</label><input type="number" name="reps" min="1" max="30" value="{{ form.get('reps','') if form.get('tool')=='orm' }}" required></div></div><button class="btn">Calculate 1RM</button></form>
+  {% if orm %}<div class="stat" style="margin-top:14px"><div class="label">Estimated 1RM</div><div class="value">{{ orm.orm }} kg</div><div class="sub">Epley {{ orm.epley }} · Brzycki {{ orm.brzycki }}</div></div>
+  <table style="margin-top:10px"><tr><th>%</th><th>Weight</th><th>Reps</th></tr>{% for r in orm.table %}<tr><td>{{ r.pct }}%</td><td>{{ r.kg }} kg</td><td>{{ r.reps }}</td></tr>{% endfor %}</table>{% endif %}</div>
+ <div class="card"><h3>🔩 Plate Loader</h3><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="tool" value="plates">
+  <div class="row"><div class="field"><label>Target weight (kg)</label><input type="number" step="0.5" name="target" value="{{ form.get('target','') if form.get('tool')=='plates' }}" required></div>
+  <div class="field"><label>Bar weight (kg)</label><input type="number" step="0.5" name="bar" value="{{ form.get('bar','20') if form.get('tool')=='plates' else 20 }}"></div></div><button class="btn">Show plates</button></form>
+  {% if plates %}<p style="margin:14px 0 6px"><b>Per side:</b> {{ plates.per_side }} kg</p>
+   <div class="plate-viz">{% for p in plates.plates %}{% for _ in range(p.count) %}<span class="pl p{{ (p.plate|string).replace('.','_') }}">{{ p.plate }}</span>{% endfor %}{% endfor %}</div>
+   <p class="muted">{% for p in plates.plates %}{{ p.count }} × {{ p.plate }} kg{{ ', ' if not loop.last }}{% endfor %} on each side. Total loaded: <b>{{ plates.total }} kg</b>{% if plates.left_over %} (closest, {{ plates.left_over }} kg short){% endif %}</p>{% endif %}</div>
+</div>
+{% endblock %}

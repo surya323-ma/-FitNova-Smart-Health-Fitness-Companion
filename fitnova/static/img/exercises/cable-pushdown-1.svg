@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.0 240.0" width="240" height="240">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern></defs>
+<rect width="240.0" height="240.0" rx="18" fill="url(#bg)"/><rect width="240.0" height="240.0" rx="18" fill="url(#gr)"/>
+<rect x="0" y="214.0" width="240.0" height="26.0" fill="#0b1226"/>
+<line x1="0" y1="214.0" x2="240.0" y2="214.0" stroke="#34d399" stroke-opacity=".55" stroke-width="2"/>
+<rect x="193.9" y="10" width="14" height="204.0" rx="4" fill="#334155"/><rect x="199.9" y="40" width="30" height="154.0" rx="3" fill="#1e293b" stroke="#475569"/><line x1="193.9" y1="24" x2="159.9" y2="24" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><circle cx="159.9" cy="24.0" r="6" fill="#94a3b8" stroke="none" stroke-width="0"/><line x1="159.9" y1="24" x2="135.9" y2="106.1" stroke="#e2e8f0" stroke-width="1.6"/>
+<line x1="108.0" y1="78.5" x2="108.0" y2="108.5" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/><line x1="108.0" y1="108.5" x2="135.9" y2="106.1" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="100.8" y1="130.0" x2="100.8" y2="172.0" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="100.8" y1="172.0" x2="100.8" y2="214.0" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-opacity="0.8"/><line x1="100.8" y1="214.0" x2="112.8" y2="214.0" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-opacity="0.8"/>
+<line x1="100.8" y1="130.0" x2="108.0" y2="78.5" stroke="#6366f1" stroke-width="12" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="100.8" y1="130.0" x2="100.8" y2="172.0" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="100.8" y1="172.0" x2="100.8" y2="214.0" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-opacity="1"/><line x1="100.8" y1="214.0" x2="112.8" y2="214.0" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round" stroke-opacity="1"/>
+<line x1="108.0" y1="78.5" x2="108.0" y2="108.5" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/><line x1="108.0" y1="108.5" x2="135.9" y2="106.1" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-opacity="1"/>
+<circle cx="135.9" cy="106.1" r="4.5" fill="#fde68a" stroke="none" stroke-width="0"/>
+<rect x="123.93045279649226" y="103.56569962850392" width="24" height="5" rx="2.5" fill="#cbd5e1"/>
+<circle cx="110.1" cy="63.7" r="10.5" fill="#fde68a" stroke="#fbbf24" stroke-width="2"/>
+<circle cx="114.1" cy="62.7" r="1.5" fill="#1f2937" stroke="none" stroke-width="0"/>
+<text x="228.0" y="22" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">Up</text>
+</svg>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}Calculators{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>🧮 Health Calculators</h1><p class="muted">BMI, BMR, TDEE, body fat, ideal weight and goal-wise macros.</p></div></div>
+{% set v = form if form else {'weight':defaults.weight_kg,'height':defaults.height_cm,'age':defaults.age,'gender':defaults.gender,'activity_level':defaults.activity_level} %}
+<form method="post" class="card"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><div class="row">
+ <div class="field"><label>Weight (kg)</label><input type="number" step="0.1" name="weight" value="{{ v.weight }}" required></div>
+ <div class="field"><label>Height (cm)</label><input type="number" step="0.1" name="height" value="{{ v.height }}" required></div>
+ <div class="field"><label>Age</label><input type="number" name="age" value="{{ v.age }}" required></div>
+ <div class="field"><label>Gender</label><select name="gender">{% for x in ['male','female'] %}<option value="{{ x }}" {{ 'selected' if v.gender==x }}>{{ x|capitalize }}</option>{% endfor %}</select></div>
+ <div class="field"><label>Activity</label><select name="activity_level">{% for k,(t,_) in levels.items() %}<option value="{{ k }}" {{ 'selected' if v.activity_level==k }}>{{ t }}</option>{% endfor %}</select></div></div>
+ <button class="btn">Calculate</button></form>
+{% if result %}<br><div class="grid g4">
+ <div class="card stat"><div class="label">BMI</div><div class="value">{{ result.bmi }}</div><div class="sub">{{ result.cat }}</div></div>
+ <div class="card stat"><div class="label">BMR</div><div class="value">{{ result.bmr }}</div><div class="sub">kcal at rest</div></div>
+ <div class="card stat"><div class="label">TDEE</div><div class="value">{{ result.tdee }}</div><div class="sub">maintenance kcal</div></div>
+ <div class="card stat"><div class="label">Body fat (est.)</div><div class="value">{{ result.fat }}%</div></div>
+ <div class="card stat"><div class="label">Ideal weight</div><div class="value">{{ result.ideal }} kg</div><div class="sub">healthy {{ result.range[0] }}–{{ result.range[1] }} kg</div></div>
+ <div class="card stat"><div class="label">Water / day</div><div class="value">{{ result.water }} ml</div></div></div><br>
+<div class="card"><h3>Calories &amp; macros by goal</h3><table><tr><th>Goal</th><th>kcal</th><th>Protein</th><th>Carbs</th><th>Fats</th></tr>
+{% for k,r in result.goals.items() %}<tr><td>{{ goals[k].icon }} {{ goals[k].title }}</td><td>{{ r.cal }}</td><td>{{ r.macros.protein }}g</td><td>{{ r.macros.carbs }}g</td><td>{{ r.macros.fats }}g</td></tr>{% endfor %}</table>
+<p class="muted" style="margin-top:10px">Estimates only (Mifflin-St Jeor, Deurenberg, Devine). Not medical advice.</p></div>{% endif %}
+{% endblock %}

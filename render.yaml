@@ -1,0 +1,24 @@
+# Render Blueprint - https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: fitnova
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass   # deploy only after GitHub Actions tests pass
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+    # --- Paid plans only: keep the SQLite database between deploys ---
+    # plan: starter
+    # disk:
+    #   name: fitnova-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and add env var:  DATABASE_PATH=/var/data/fitnova.db

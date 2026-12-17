@@ -1,0 +1,9 @@
+<a class="card ex-card" href="{{ url_for('gym.exercise', eid=ex.id) }}">
+  <div class="anim">
+    <img src="{{ url_for('static', filename=ex.images[0]) }}" alt="{{ ex.name }} start" loading="lazy">
+    {% if ex.images|length > 1 %}<img class="b" src="{{ url_for('static', filename=ex.images[1]) }}" alt="{{ ex.name }} finish" loading="lazy">{% endif %}
+  </div>
+  <h3>{{ ex.name }}</h3>
+  <div class="tags"><span class="badge ok">{{ muscles[ex.muscle] }}</span><span class="badge">{{ ex.level|capitalize }}</span>
+  {% for e in ex.equipment %}<span class="badge {{ '' if e in mine or e=='bodyweight' else 'warn' }}">{{ equipment[e].name }}</span>{% endfor %}</div>
+</a>

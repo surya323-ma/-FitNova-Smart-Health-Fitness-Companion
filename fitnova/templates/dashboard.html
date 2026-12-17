@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set cal_pct = ((today.eaten / today.target_cal * 100) if today.target_cal else 0)|round|int %}
+{% set wat_pct = ((today.water / today.water_goal * 100) if today.water_goal else 0)|round|int %}
+<div class="banner"><div><h1>Hi {{ g.user.username }} 👋</h1><p>Goal: {{ goal.icon }} {{ goal.title }} · {{ today_workout.focus if today_workout else 'Rest day' }} today</p><p class="quote">“{{ quote_of_day() }}”</p></div>
+<div class="streak-pill">🔥 <b data-count="{{ streak }}">{{ streak }}</b>-day streak<small>best {{ best }}</small></div></div>
+
+<div class="grid g4">
+ <div class="card stat"><div class="label">Weight</div><div class="value">{{ weight|kg }} kg</div><div class="sub">Target {{ g.profile.target_weight|kg }} kg</div></div>
+ <div class="card stat"><div class="label">BMI</div><div class="value">{{ stats.bmi or '—' }}</div><div class="sub"><span class="badge {{ 'ok' if stats.bmi_cat=='Normal' else 'warn' }}">{{ stats.bmi_cat }}</span></div></div>
+ <div class="card stat"><div class="label">Daily calories</div><div class="value">{{ stats.target_cal or '—' }}</div><div class="sub">BMR {{ stats.bmr }} · TDEE {{ stats.tdee }}</div></div>
+ <div class="card stat"><div class="label">Today's activity</div><div class="value">{{ today.minutes }} min</div><div class="sub">{{ today.burned }} kcal burned</div></div>
+</div><br>
+
+<div class="grid g3">
+ <div class="card"><h3>🍽️ Calories today</h3><div class="ring" style="--p:{{ [cal_pct,100]|min }}"><div>{{ today.eaten }}<br><small class="muted">/ {{ today.target_cal }}</small></div></div>
+  <p class="muted" style="text-align:center;margin-top:8px">P {{ today.protein }}g · C {{ today.carbs }}g · F {{ today.fats }}g</p>
+  <a class="btn sec sm block" style="margin-top:8px" href="{{ url_for('main.nutrition') }}">Log meal</a></div>
+ <div class="card"><h3>💧 Water</h3><div class="ring" style="--p:{{ [wat_pct,100]|min }}"><div>{{ today.water }}<br><small class="muted">/ {{ today.water_goal }} ml</small></div></div>
+  <form method="post" action="{{ url_for('main.add_water') }}" class="sw" style="margin-top:12px;justify-content:center"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+   {% for ml in [150,250,500] %}<button class="btn sec sm" name="ml" value="{{ ml }}">+{{ ml }}</button>{% endfor %}</form></div>
+ <div class="card"><h3>🏋️ Today's workout</h3>
+  {% if today_workout %}<p><strong>{{ today_workout.focus }}</strong></p>
+   {% for e in today_workout.exercises[:5] %}{% set gid = guide_id(e.name) %}<div class="ex"><span>{% if gid %}<a href="{{ url_for('gym.exercise', eid=gid) }}" title="Exercise guide">📖</a> {% endif %}{{ e.name }}</span><span class="muted">{{ e.sets }}×{{ e.reps }}</span></div>{% endfor %}
+   {% if not today_workout.rest %}{% if workout_done %}<p class="badge ok" style="margin-top:12px">✔ Completed today</p>
+   {% else %}<form method="post" action="{{ url_for('main.plan_complete') }}" style="margin-top:12px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="focus" value="{{ today_workout.focus }}"><button class="btn block">Mark complete</button></form>{% endif %}{% endif %}
+  {% else %}<p class="muted">No plan found. <a href="{{ url_for('main.plan') }}">Generate one</a>.</p>{% endif %}</div>
+</div><br>
+
+<div class="grid g2">
+ <div class="card"><h3>Activity (7 days)</h3><div class="chart-box"><canvas id="actChart"></canvas></div></div>
+ <div class="card"><h3>Calories in vs out</h3><div class="chart-box"><canvas id="calChart"></canvas></div></div>
+</div><br>
+{% if badges %}<div class="card"><h3>🏆 Latest badges</h3>{% for b in badges %}<span class="chip">{{ b.icon }} {{ b.name }}</span>{% endfor %} <a href="{{ url_for('main.achievements') }}">View all →</a></div>{% endif %}
+{% endblock %}

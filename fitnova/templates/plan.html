@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}My Plan{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>📋 {{ plan.goal_title }} Plan</h1><p class="muted">{{ plan.workout.overview }}</p></div>
+<form method="post" action="{{ url_for('main.plan_regenerate') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn sec">🔄 Regenerate</button></form></div>
+
+<h2 style="margin-bottom:12px">Weekly workout</h2>
+<div class="grid g3">{% for d in plan.workout.schedule %}
+ <div class="card day {{ 'rest' if d.rest }} {{ 'today' if d.day==today_name }}">
+  <div class="inline" style="justify-content:space-between;align-items:center"><h3 style="flex:none">{{ d.day }}</h3>{% if d.day==today_name %}<span class="badge ok" style="flex:none">Today</span>{% endif %}</div>
+  <p class="muted" style="margin-bottom:8px">{{ d.focus }}</p>
+  {% for e in d.exercises %}{% set gid = guide_id(e.name) %}<div class="ex"><span>{% if gid %}<a href="{{ url_for('gym.exercise', eid=gid) }}" title="See how to do it">📖</a> {% endif %}{{ e.name }}</span><span class="muted">{{ e.sets }}×{{ e.reps }}</span></div>{% endfor %}
+  {% if d.day==today_name and not d.rest %}<form method="post" action="{{ url_for('main.plan_complete') }}" style="margin-top:10px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="focus" value="{{ d.focus }}"><button class="btn sm block">✔ Mark complete</button></form>{% endif %}
+ </div>{% endfor %}</div>
+
+<h2 style="margin:26px 0 12px">Nutrition plan</h2>
+<div class="card"><p>{{ plan.diet.overview }}</p>
+ <div class="inline" style="margin-top:12px">
+  <div class="stat"><div class="label">Protein</div><div class="value">{{ plan.diet.macros.protein }}g</div></div>
+  <div class="stat"><div class="label">Carbs</div><div class="value">{{ plan.diet.macros.carbs }}g</div></div>
+  <div class="stat"><div class="label">Fats</div><div class="value">{{ plan.diet.macros.fats }}g</div></div>
+  <div class="stat"><div class="label">Calories</div><div class="value">{{ plan.diet.calories }}</div></div></div></div><br>
+<div class="grid g2">{% for m in plan.diet.meals %}<div class="card"><h3>{{ m.title }} <span class="badge">{{ m.kcal }} kcal</span></h3>
+ <ul style="padding-left:18px;margin-top:8px">{% for o in m.options %}<li class="muted">{{ o }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+
+<h2 style="margin:26px 0 12px">💡 Tips</h2>
+<div class="card">{% for t in plan.tips %}<p>✅ {{ t }}</p>{% endfor %}</div>
+<p class="muted" style="margin-top:14px">This is general guidance, not medical advice. Consult a doctor before starting a new programme.</p>
+{% endblock %}

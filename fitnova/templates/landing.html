@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block title %}Smart Health & Fitness Companion{% endblock %}
+{% block bodycls %}landing{% endblock %}{% block pubcls %}pub-full{% endblock %}
+{% block public %}
+<section class="hero-full">
+  <div class="hero-inner">
+    <span class="pill">⚡ Free · Personalised · Private</span>
+    <h1>Train smarter.<br><span class="neon">Live stronger.</span></h1>
+    <p>FitNova builds your workout &amp; diet plan, guides every exercise with animated illustrations, and adapts to the equipment <em>you</em> actually own.</p>
+    <div class="cta"><a class="btn big" href="{{ url_for('auth.register') }}">Start free →</a><a class="btn big ghost" href="{{ url_for('auth.login') }}">I have an account</a></div>
+    <div class="stats-strip">
+      <div><b data-count="29">29</b><span>Illustrated exercises</span></div>
+      <div><b data-count="11">11</b><span>Equipment types</span></div>
+      <div><b data-count="5">5</b><span>Goal-based plans</span></div>
+      <div><b data-count="10">10</b><span>Badges to earn</span></div>
+    </div>
+  </div>
+  <div class="float-plate p1"></div><div class="float-plate p2"></div><div class="float-plate p3"></div>
+</section>
+
+<section class="sec reveal">
+  <h2 class="sec-title">Pick your tools. <span class="grad">We build the workout.</span></h2>
+  <div class="equip-row">
+    {% for k in ['bodyweight','dumbbells','barbell','kettlebell','bands','pullup_bar','bench','cable','jump_rope','mat','treadmill'] %}
+    <img src="{{ url_for('static', filename='img/equipment/' ~ k ~ '.svg') }}" alt="{{ k }}" loading="lazy">{% endfor %}
+  </div>
+</section>
+
+<section class="sec reveal">
+  <h2 class="sec-title">Exercise guide with <span class="grad">live motion</span></h2>
+  <div class="demo-grid">
+    {% for e in ['squat','push-up','dumbbell-curl','lat-pulldown'] %}
+    <div class="demo"><div class="anim"><img src="{{ url_for('static', filename='img/exercises/' ~ e ~ '-1.svg') }}" alt=""><img class="b" src="{{ url_for('static', filename='img/exercises/' ~ e ~ '-2.svg') }}" alt=""></div></div>{% endfor %}
+  </div>
+</section>
+
+<section class="sec reveal">
+  <div class="grid g3">
+  {% for i,t,d in [('📋','Smart plans','Weekly workouts and Indian-friendly meal plans tuned to your BMR, goal and experience.'),
+  ('🛠️','Routine builder','Select your equipment and get a split routine (full body, upper/lower or push-pull-legs).'),
+  ('📈','Live progress','Weight trend, activity and calorie charts with ETA to reach your target.'),
+  ('🥗','Nutrition & water','Log meals, macros and hydration against daily targets.'),
+  ('⚖️','Gym calculators','1RM, plate loading, BMI, BMR, TDEE and macros for every goal.'),
+  ('🔥','Streaks & badges','Stay consistent with daily streaks and 10 achievements.')] %}
+  <div class="card glass-card"><div style="font-size:2rem">{{ i }}</div><h3>{{ t }}</h3><p class="muted">{{ d }}</p></div>{% endfor %}
+  </div>
+</section>
+<section class="sec reveal final"><h2>Your best shape starts today.</h2><a class="btn big" href="{{ url_for('auth.register') }}">Create free account</a>
+<p class="muted" style="margin-top:18px">Health info is general guidance, not medical advice.</p></section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}Gym Tools{% endblock %}
+{% block content %}
+<div class="banner"><div><h1>🏋️ Gym Tools</h1><p>Select the equipment you have. FitNova unlocks matching exercises and builds routines around them.</p></div>
+<div class="unlock"><b>{{ unlocked }}</b><span>of {{ total }} exercises unlocked</span><div class="bar"><span style="width:{{ unlocked/total*100 }}%"></span></div></div></div>
+
+<form method="post" action="{{ url_for('gym.save_equipment') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<div class="inline" style="margin-bottom:12px;justify-content:space-between;align-items:center"><h2 style="flex:none">My Equipment</h2>
+<div class="sw" style="flex:none"><button type="button" class="btn sec sm" data-eq="all">Select all</button><button type="button" class="btn sec sm" data-eq="none">Clear</button></div></div>
+<div class="equip-grid">
+  <div class="equip on locked"><img src="{{ url_for('static', filename='img/equipment/bodyweight.svg') }}" alt=""><b>{{ equipment.bodyweight.name }}</b><span>Always included</span></div>
+  {% for k, e in equipment.items() if not e.always %}
+  <label class="equip {{ 'on' if k in mine }}"><input type="checkbox" name="equipment" value="{{ k }}" {{ 'checked' if k in mine }}>
+    <img src="{{ url_for('static', filename='img/equipment/' ~ k ~ '.svg') }}" alt=""><b>{{ e.name }}</b><span>{{ e.desc }}</span><i class="tick">✔</i></label>{% endfor %}
+</div>
+<div style="margin-top:16px"><button class="btn">💾 Save equipment</button></div></form>
+
+<div class="grid g3" style="margin-top:26px">
+  <a class="card tool-card" href="{{ url_for('gym.exercises', mine=1) }}"><span>📖</span><h3>Exercise Guide</h3><p class="muted">Animated start/finish illustrations, form tips and common mistakes.</p></a>
+  <a class="card tool-card" href="{{ url_for('gym.builder') }}"><span>🛠️</span><h3>Routine Builder</h3><p class="muted">Auto-generate a 2-6 day split from your equipment and goal.</p></a>
+  <a class="card tool-card" href="{{ url_for('gym.calculators') }}"><span>⚖️</span><h3>1RM &amp; Plate Calculator</h3><p class="muted">Estimate your max lift and load the bar correctly.</p></a>
+</div>
+
+<div class="card timer" style="margin-top:20px"><h3>⏱️ Rest Timer</h3>
+  <div class="timer-face" id="tFace">01:00</div>
+  <div class="sw" style="justify-content:center">{% for s in [30,45,60,90,120,180] %}<button type="button" class="btn sec sm" data-rest="{{ s }}">{{ s }}s</button>{% endfor %}</div>
+  <div class="sw" style="justify-content:center;margin-top:10px"><button type="button" class="btn" id="tStart">Start</button><button type="button" class="btn sec" id="tReset">Reset</button></div>
+</div>
+
+{% if sample %}<h2 style="margin:26px 0 12px">Unlocked for you</h2>
+<div class="grid g3">{% for ex in sample %}{% include 'partials/ex_card.html' %}{% endfor %}</div>{% endif %}
+{% endblock %}
